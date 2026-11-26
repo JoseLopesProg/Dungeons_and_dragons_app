@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ficha D&amp;D 5.5e</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#1c2026" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+</head>
+<body>
+  <main id="app">
+    <h1 id="nome-personagem">Carregando...</h1>
+    <p id="info-personagem"></p>
+
+    <section>
+      <h2>Pontos de Vida</h2>
+      <p id="vida-display"></p>
+      <p id="vida-temp-display"></p>
+
+      <div>
+        <input type="number" id="input-valor-vida" placeholder="Valor (ex: 5)" min="1" />
+        <button id="btn-dano" type="button">Dano</button>
+        <button id="btn-cura" type="button">Cura</button>
+        <button id="btn-temp" type="button">+PV Temp</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Condições, Buffs e Debuffs</h2>
+
+      <form id="form-condicao">
+        <input type="text" id="input-nome-condicao" placeholder="Ex: Bênção, Escudo Arcano, Caído" required />
+        
+        <select id="select-tipo-condicao">
+          <option value="buff">Buff (+)</option>
+          <option value="debuff">Debuff (-)</option>
+          <option value="condicao">Condição</option>
+        </select>
+
+        <input type="number" id="input-bonus-ca" placeholder="Mod. CA (ex: 2 ou -2)" />
+        <input type="text" id="input-obs-condicao" placeholder="Efeito (ex: +1d4 no ataque)" />
+        
+        <button type="submit">Adicionar</button>
+      </form>
+
+      <ul id="lista-condicoes"></ul>
+    </section>
+
+    <section>
+      <h2>Espaços de Magia</h2>
+      <div id="lista-magias"></div>
+    </section>
+
+    <section>
+      <h2>Descanso</h2>
+      <button id="btn-descanso-longo" type="button">Descanso Longo</button>
+    </section>
+
+    <section>
+      <h2>Inventário</h2>
+      <p id="peso-inventario-display">Peso total: 0</p>
+
+      <form id="form-item">
+        <input type="text" id="input-nome-item" placeholder="Ex: Poção de Cura, Corda" required />
+        <input type="number" id="input-qtd-item" placeholder="Qtd" value="1" min="1" />
+        <input type="number" id="input-peso-item" placeholder="Peso un." step="0.1" min="0" />
+        <input type="text" id="input-obs-item" placeholder="Nota (ex: Cura 2d4+2)" />
+        <button type="submit">Adicionar Item</button>
+      </form>
+
+      <ul id="lista-inventario"></ul>
+    </section>
+
+    <section>
+      <h2>Combos e Ataques</h2>
+
+      <form id="form-ataque">
+        <input type="text" id="input-nome-ataque" placeholder="Ex: Ataque Furtivo, Rajada + Hex" required />
+        <input type="text" id="input-bonus-ataque" placeholder="Acerto/CD (ex: +7 ou CD 15)" />
+        <input type="text" id="input-dano-ataque" placeholder="Dano (ex: 1d8+4 cortante)" />
+        <input type="text" id="input-notas-ataque" placeholder="Passos / Maestria / Recurso" />
+        <button type="submit">Adicionar Ataque/Combo</button>
+      </form>
+
+      <ul id="lista-ataques"></ul>
+    </section>
+
+    <section>
+      <h2>Dados da Ficha</h2>
+      <form id="form-dados-ficha">
+        <div>
+          <label for="input-nome-ficha">Nome</label>
+          <input type="text" id="input-nome-ficha" required />
+        </div>
+
+        <div>
+          <label for="input-classe-ficha">Classe</label>
+          <input type="text" id="input-classe-ficha" required />
+        </div>
+
+        <div>
+          <label for="input-nivel-ficha">Nível</label>
+          <input type="number" id="input-nivel-ficha" min="1" max="20" required />
+        </div>
+
+        <div>
+          <label for="input-pv-max-ficha">PV Máximo</label>
+          <input type="number" id="input-pv-max-ficha" min="1" required />
+        </div>
+
+        <div>
+          <label for="input-ca-ficha">CA Base</label>
+          <input type="number" id="input-ca-ficha" min="1" required />
+        </div>
+
+        <fieldset>
+          <legend>Espaços de Magia Totais por Círculo</legend>
+          <div id="campos-slots-ficha"></div>
+        </fieldset>
+
+        <button type="submit">Salvar Dados da Ficha</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Backup e JSON</h2>
+      <div>
+        <button id="btn-exportar-json" type="button">Baixar JSON</button>
+        <label for="input-importar-json" class="btn-secundario">Importar JSON</label>
+        <input type="file" id="input-importar-json" accept=".json,application/json" hidden />
+      </div>
+      <p id="status-backup"></p>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "Ficha D&D 5.5e",
+  "short_name": "Ficha D&D",
+  "description": "Controle offline de ficha, combate, magias, inventário e combos para D&D 5.5e.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121417",
+  "theme_color": "#1c2026",
+  "orientation": "portrait-primary"
+}

@@ -1,0 +1,220 @@
+:root {
+  --bg-fundo: #121417;
+  --bg-card: #1c2026;
+  --bg-input: #252a32;
+  --texto-principal: #f1f5f9;
+  --texto-secundario: #94a3b8;
+  --borda: #2e3540;
+  --destaque: #e05a47;
+  --sucesso: #2ea043;
+  --aviso: #d29922;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-fundo);
+  color: var(--texto-principal);
+  line-height: 1.45;
+}
+
+#app {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  border-bottom: 1px solid var(--borda);
+  padding-bottom: 6px;
+}
+
+section {
+  background-color: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+#info-personagem {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+}
+
+#vida-display {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+#vida-temp-display {
+  margin: 0 0 12px;
+  color: var(--aviso);
+  font-weight: 600;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+form > div,
+#lista-magias > div,
+#campos-slots-ficha > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+label {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+input,
+select,
+button {
+  min-height: 42px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+input,
+select {
+  flex: 1 1 140px;
+  padding: 8px 10px;
+  background-color: var(--bg-input);
+  color: var(--texto-principal);
+  border: 1px solid var(--borda);
+}
+
+button {
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background-color: var(--bg-input);
+  color: var(--texto-principal);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#btn-dano {
+  background-color: #9e2a2b;
+}
+
+#btn-cura {
+  background-color: var(--sucesso);
+}
+
+#btn-temp {
+  background-color: #8a6209;
+}
+
+#btn-descanso-longo {
+  width: 100%;
+  background-color: var(--destaque);
+}
+
+button[type="submit"] {
+  background-color: #2563eb;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: var(--bg-input);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+fieldset {
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 10px;
+  margin: 0;
+}
+
+legend {
+  padding: 0 6px;
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+}
+
+#campos-slots-ficha {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+#campos-slots-ficha input {
+  width: 70px;
+  flex: 0 0 auto;
+}
+
+@media (min-width: 600px) {
+  body {
+    padding: 20px;
+  }
+
+  form:not(#form-dados-ficha) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+.btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: var(--bg-input);
+  color: var(--texto-principal);
+  border: 1px solid var(--borda);
+}
+
+#status-backup {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
